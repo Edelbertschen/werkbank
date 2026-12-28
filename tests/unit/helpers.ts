@@ -46,7 +46,7 @@ export async function texts(bytes: Uint8Array): Promise<string[]> {
     const tc = await (await pdf.getPage(i)).getTextContent();
     out.push(tc.items.map((x: any) => x.str).join(' ').replace(/\s+/g, ' ').trim());
   }
-  await pdf.destroy();
+  await pdf.loadingTask.destroy();
   return out;
 }
 
@@ -60,7 +60,7 @@ export async function textBoxes(bytes: Uint8Array, pageIndex: number) {
     const [px, py] = vp.convertToViewportPoint(x.transform[4], x.transform[5]);
     return { str: x.str as string, x: px / vp.width, y: py / vp.height };
   });
-  await pdf.destroy();
+  await pdf.loadingTask.destroy();
   return out;
 }
 

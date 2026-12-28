@@ -125,7 +125,7 @@ out`, { files: { 'in.pdf': doc.bytes } }));
 
 <div class="bar">
   <button class="btn sm" onclick={add} title={L("Lesezeichen für die aktuelle Seite")}><I.Plus size={13} />{L("Neu")}</button>
-  <button class="btn sm" onclick={fromHeadings} title={L("Aus Überschriften erzeugen")}><I.WandSparkles size={13} />{L("Automatisch")}</button>
+  <button class="btn sm" onclick={fromHeadings} title={L("Aus Überschriften erzeugen")}><I.ListTree size={13} />{L("Automatisch")}</button>
 </div>
 {#if entries.length > 1}
   <div class="find"><I.Search size={13} strokeWidth={2} /><input class="input" type="search" placeholder={L("Lesezeichen durchsuchen")} bind:value={q} /></div>
@@ -133,7 +133,7 @@ out`, { files: { 'in.pdf': doc.bytes } }));
 <div class="tree scroll">
   {#if found && !found.length}<p class="none">{L("Kein Lesezeichen passt.")}</p>{/if}
   {#if loading}<p class="empty">{L("Lädt …")}</p>
-  {:else if !entries.length}<Empty icon={I.Bookmark} title={L("Keine Lesezeichen")} text={L("Lege eines für die aktuelle Seite an oder lass sie aus den Überschriften erzeugen.")}><button class="btn sm" onclick={fromHeadings}><I.WandSparkles size={13} />{L("Automatisch")}</button></Empty>
+  {:else if !entries.length}<Empty icon={I.Bookmark} title={L("Keine Lesezeichen")} text={L("Lege eines für die aktuelle Seite an oder lass sie aus den Überschriften erzeugen.")}></Empty>
   {:else}
     {#each visible as i (i)}
       {@const e = entries[i]}
@@ -162,7 +162,7 @@ out`, { files: { 'in.pdf': doc.bytes } }));
   .none { margin: 6px 8px; font-size: 12px; color: var(--text-3); }
   .tree { flex: 1; padding: 0 8px 12px; }
   .empty { color: var(--text-3); font-size: 12px; padding: 6px 6px; line-height: 1.5; }
-  .row { display: flex; align-items: center; gap: 2px; height: 26px; border-radius: 6px; }
+  .row { display: flex; align-items: center; gap: 2px; height: 26px; border-radius: 5px; }
   .row:hover { background: var(--hover); }
   .tw { width: 16px; height: 16px; border: 0; background: none; padding: 0; display: grid; place-items: center; color: var(--text-3); flex: none; }
   .t { flex: 1; min-width: 0; text-align: left; border: 0; background: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 4px; }

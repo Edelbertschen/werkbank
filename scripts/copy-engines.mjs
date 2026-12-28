@@ -30,7 +30,7 @@ copy('@bentopdf/gs-wasm/dist/index.js', 'ghostscript/dist/index.js');
 
 // Tesseract (OCR): Worker, Kern mit und ohne SIMD, Sprachdaten
 copy('tesseract.js/dist/worker.min.js', 'tesseract/worker.min.js');
-for (const f of ['tesseract-core-simd-lstm.wasm.js', 'tesseract-core-lstm.wasm.js']) copy(`tesseract.js-core/${f}`, `tesseract/core/${f}`);
+for (const f of ['tesseract-core-relaxedsimd-lstm.wasm.js', 'tesseract-core-simd-lstm.wasm.js', 'tesseract-core-lstm.wasm.js']) copy(`tesseract.js-core/${f}`, `tesseract/core/${f}`);
 for (const l of ['deu', 'eng']) copy(`@tesseract.js-data/${l}/4.0.0_best_int/${l}.traineddata.gz`, `tesseract/lang/${l}.traineddata.gz`);
 
 // sRGB-Farbprofil für PDF/A (ICC, frei verwendbar)

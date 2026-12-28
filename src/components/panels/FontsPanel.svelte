@@ -48,8 +48,8 @@ list(seen.values())`, { files: { 'in.pdf': doc.bytes } });
   .p { display: flex; flex-direction: column; gap: 8px; }
   .err { color: var(--danger); margin: 0; }
   .muted { color: var(--text-3); margin: 0; }
-  .warn { margin: 0 0 4px; font-size: 12px; line-height: 1.45; padding: 8px 10px; border-radius: 8px; background: color-mix(in srgb, var(--warn) 12%, transparent); }
-  .f { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; background: var(--surface); border-radius: 8px; box-shadow: var(--shadow-1); }
+  .warn { margin: 0 0 4px; font-size: 12px; line-height: 1.45; padding: 8px 10px; border-radius: 5px; background: color-mix(in srgb, var(--warn) 12%, transparent); }
+  .f { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; background: var(--surface); border-radius: 5px; box-shadow: var(--shadow-1); }
   .f b { font-size: 12.5px; font-weight: 600; overflow-wrap: anywhere; }
   .tags { display: flex; gap: 5px; flex-wrap: wrap; }
   .tag { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; background: var(--selected); color: var(--text-2); }

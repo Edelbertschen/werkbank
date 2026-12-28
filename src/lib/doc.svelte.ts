@@ -1,5 +1,5 @@
 // Ein geöffnetes Dokument: Bytes, pdf.js-Objekt, Verlauf (Rückgängig/Wiederholen), Auswahl, Ansichtszustand.
-import { openPdf, renderPage, type PDFDocumentProxy } from './pdf';
+import { openPdf, closePdf, renderPage, type PDFDocumentProxy } from './pdf';
 import { uid, baseName } from './util';
 import type { OItem } from './overlay.svelte';
 
@@ -13,7 +13,7 @@ const clone = <T,>(v: T): T => structuredClone(v);
 /** pdf.js-Dokument verzögert schließen: sofortiges destroy() lässt laufende Render-Aufträge mit
  *  „UnknownErrorException“ abbrechen, weil Viewer und Miniaturen noch kurz darauf zugreifen. */
 function retire(pdf: PDFDocumentProxy) {
-  setTimeout(() => { try { void pdf.destroy().catch(() => {}); } catch { /* egal */ } }, 3000);
+  setTimeout(() => { try { void closePdf(pdf).catch(() => {}); } catch { /* egal */ } }, 3000);
 }
 
 const MAX_VERSIONS = 30;
@@ -117,8 +117,9 @@ export class Doc {
     this.pdf = pdf;
     this.pages = pages;
     this.pendingEdits = false;
-    pdf.annotationStorage.onSetModified = () => { this.pendingEdits = true; };
-    pdf.annotationStorage.onResetModified = () => { this.pendingEdits = false; };
+    const storage = pdf.annotationStorage as any; // als null getypt, nimmt aber Rückrufe
+    storage.onSetModified = () => { this.pendingEdits = true; };
+    storage.onResetModified = () => { this.pendingEdits = false; };
     this.selection = this.selection.filter(i => i < pages.length);
     this.current = Math.min(Math.max(1, this.current), pages.length || 1);
     this.rev++;
@@ -223,7 +224,7 @@ export class Doc {
     const out = await bakeObjects(bytes, objs, { append: true });
     if (!startsWith(out, this.openedBytes)) return null;
     // Gegenprobe: liest pdf.js das Ergebnis mit gleicher Seitenzahl? Sonst lieber neu schreiben
-    try { const p = await openPdf(out, this.password); const ok = p.numPages === this.numPages; p.destroy(); return ok ? out : null; } catch { return null; }
+    try { const p = await openPdf(out, this.password); const ok = p.numPages === this.numPages; void closePdf(p); return ok ? out : null; } catch { return null; }
   }
 
   /** Beschriftung einer Seite (1-basiert), falls sie von der Nummer abweicht */

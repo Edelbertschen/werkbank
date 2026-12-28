@@ -120,7 +120,7 @@ test('Kursiv per Strg+I; Einfügen bringt nur den reinen Text mit', async ({ app
   await app.page.keyboard.type('Schräg');
   await app.page.keyboard.press('ControlOrMeta+a');
   await app.page.keyboard.press('ControlOrMeta+i');
-  await app.page.keyboard.press('End');
+  await app.page.keyboard.press('ArrowRight'); // „Ende“ bewegt den Cursor auf dem Mac nicht
   await app.page.locator('.item.text .tx').first().evaluate((el: HTMLElement) => {
     const dt = new DataTransfer();
     dt.setData('text/html', '<b style="color:#00ff00;font-size:40px">Eingefügt</b>');
@@ -276,6 +276,7 @@ test('markiertes Wort bleibt Ziel der Formatierung, auch wenn das Textfeld zwisc
     r.setStart(node, i); r.setEnd(node, i + 4); const b = r.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
   });
   await app.page.mouse.dblclick(w.x, w.y);
+  await app.page.waitForTimeout(150); // die Markierung meldet der Browser erst kurz nach dem Klick
   // Neuaufbau (wie nach dem Festhalten eines Zwischenstands): alte Knoten sind weg, die Markierung im Browser auch
   await app.page.locator('.item.text .tx').first().evaluate((el: HTMLElement) => { el.innerHTML = el.innerHTML; });
   await bar(app).locator('input[aria-label="Textfarbe"]').evaluate((el: HTMLInputElement) => { el.value = '#cc0000'; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); });

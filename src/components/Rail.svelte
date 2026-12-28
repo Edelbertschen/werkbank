@@ -23,8 +23,10 @@
 </nav>
 
 <style>
-  .rail { width: 46px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 0; background: var(--win); }
-  button { width: 32px; height: 32px; border: 0; background: none; border-radius: 9px; display: grid; place-items: center; color: var(--text-2); position: relative; transition: background-color 0.12s, color 0.12s; }
-  button:hover { background: var(--hover); color: var(--text); }
-  button.on { background: var(--surface); color: var(--accent); box-shadow: var(--shadow-1); }
+  .rail { width: 44px; flex: none; display: flex; flex-direction: column; padding: 6px 0; background: var(--win); border-right: 0.5px solid var(--line-strong); }
+  button { width: 100%; height: 38px; border: 0; background: none; display: grid; place-items: center; color: var(--text-2); position: relative; }
+  button:hover { color: var(--text); background: var(--hover); }
+  button.on { color: var(--accent); }
+  button.on::before { content: ''; position: absolute; left: 0; top: 7px; bottom: 7px; width: 2.5px; background: var(--accent); }
+  button:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); border-radius: 0; }
 </style>

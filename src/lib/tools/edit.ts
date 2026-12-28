@@ -247,7 +247,7 @@ rows`, { files: { 'in.pdf': ctx.bytes } });
     },
   },
   {
-    id: 'form-detect', label: L("Felder automatisch erkennen"), short: L("Felder erkennen"), icon: I.WandSparkles, engine: 'pymupdf', desc: L("Erkennt Linien und Kästchen in Papierformularen und legt dort ausfüllbare Felder an."), keys: L("automatisch erkennen formular erstellen"),
+    id: 'form-detect', label: L("Felder automatisch erkennen"), short: L("Felder erkennen"), icon: I.ScanLine, engine: 'pymupdf', desc: L("Erkennt Linien und Kästchen in Papierformularen und legt dort ausfüllbare Felder an."), keys: L("automatisch erkennen formular erstellen"),
     fields: [PAGES('all')], action: L("Erkennen"),
     run: async (v, ctx) => {
       const r = await pyRun<any[]>(`

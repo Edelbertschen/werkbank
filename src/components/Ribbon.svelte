@@ -162,34 +162,31 @@
 </div>
 
 <style>
-  .ribbon { background: var(--win); position: relative; z-index: 20; padding-bottom: 8px; }
-  .ribbon.collapsed { padding-bottom: 0; border-bottom: 0.5px solid var(--line); }
-  .ribbon.peek .body { box-shadow: var(--shadow-pop); }
-  .tabrow { display: flex; align-items: center; gap: 0; height: 34px; padding: 0 12px; position: relative; }
-  .rtab { border: 0; background: none; height: 30px; padding: 0 12px; border-radius: 7px; color: var(--text-2); font-weight: 550; white-space: nowrap; letter-spacing: 0.005em; transition: color 0.15s; }
+  .ribbon { background: var(--bar); position: relative; z-index: 20; border-bottom: 0.5px solid var(--line-strong); }
+  .ribbon.peek .body { box-shadow: var(--shadow-2); }
+  .tabrow { display: flex; align-items: center; gap: 0; height: 34px; padding: 0 8px; position: relative; border-bottom: 0.5px solid var(--line); }
+  .ribbon.collapsed .tabrow { border-bottom: 0; }
+  .rtab { border: 0; background: none; height: 28px; padding: 0 12px; border-radius: 5px; color: var(--text-2); font-weight: 500; white-space: nowrap; }
   .rtab:hover { color: var(--text); }
-  .rtab.on { color: var(--text); }
-  /* Das eine markante Element: ein Petrol-Strich, der zum aktiven Reiter gleitet */
-  .ink { position: absolute; left: 0; bottom: 1px; height: 2.5px; border-radius: 2px; background: var(--accent); pointer-events: none; opacity: 0; }
-  .ink.ready { opacity: 1; transition: transform 0.28s var(--ease), width 0.28s var(--ease); }
+  .rtab.on { color: var(--text); font-weight: 600; }
+  .ink { position: absolute; left: 0; bottom: -0.5px; height: 2px; background: var(--accent); pointer-events: none; opacity: 0; }
+  .ink.ready { opacity: 1; transition: transform 0.18s var(--ease), width 0.18s var(--ease); }
   .spacer { flex: 1; }
-  .collapse { border: 0; background: none; width: 26px; height: 26px; border-radius: 7px; color: var(--text-3); display: grid; place-items: center; }
+  .collapse { border: 0; background: none; width: 26px; height: 26px; border-radius: 5px; color: var(--text-3); display: grid; place-items: center; }
   .collapse:hover { background: var(--hover); color: var(--text); }
-  .modechip { display: inline-flex; align-items: center; gap: 7px; height: 24px; padding: 0 3px 0 10px; border-radius: 12px; background: var(--accent); color: var(--on-accent); font-size: 11.5px; font-weight: 600; margin-right: 6px; box-shadow: 0 1px 3px rgba(11, 110, 123, 0.3); animation: pop-in 0.18s var(--ease); }
-  .modechip button { border: 0; background: rgba(255, 255, 255, 0.18); color: inherit; height: 18px; padding: 0 8px 0 6px; border-radius: 9px; display: inline-flex; align-items: center; gap: 3px; font: inherit; font-size: 11px; }
+  .modechip { display: inline-flex; align-items: center; gap: 7px; height: 24px; padding: 0 2px 0 9px; border-radius: 5px; background: var(--accent); color: var(--on-accent); font-size: 11.5px; font-weight: 600; margin-right: 6px; white-space: nowrap; }
+  .modechip button { border: 0; background: rgba(255, 255, 255, 0.2); color: inherit; height: 20px; padding: 0 8px 0 6px; border-radius: 4px; display: inline-flex; align-items: center; gap: 3px; font: inherit; }
   .modechip button:hover { background: rgba(255, 255, 255, 0.32); }
-  .pulse { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: pulse 1.6s ease-in-out infinite; }
-  @keyframes pulse { 50% { opacity: 0.35; } }
-  /* Werkzeug-Ablage: als Fläche vom Fensterchrom abgesetzt */
-  .body { display: flex; align-items: stretch; height: 94px; padding: 6px 6px 0; margin: 0 10px; overflow: hidden; background: var(--bar); border-radius: 12px; box-shadow: var(--shadow-1); }
+  .pulse { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .body { display: flex; align-items: stretch; height: 92px; padding: 6px 4px 0; overflow: hidden; background: var(--bar); }
   .group { display: flex; flex-direction: column; padding: 0 7px; position: relative; flex: none; }
-  .group + .group::before { content: ''; position: absolute; left: 0; top: 10px; bottom: 14px; width: 1px; background: var(--line); }
+  .group + .group::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 9px; width: 0.5px; background: var(--line-strong); }
   .cols { display: flex; gap: 2px; flex: 1; min-height: 0; align-items: flex-start; }
-  .fold { border: 0; background: none; color: var(--text); border-radius: 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 58px; min-height: 64px; padding: 6px 6px 4px; }
+  .fold { border: 0; background: none; color: var(--text); border-radius: 5px; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 58px; min-height: 64px; padding: 6px 6px 4px; }
   .fold:hover, .fold.on { background: var(--hover); }
   .fold .ic { height: 26px; display: grid; place-items: center; }
-  .fold .lb { font-size: 11px; line-height: 1.18; display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; font-stretch: 94%; }
-  .gpop { position: fixed; z-index: 60; background: var(--bar); border-radius: 12px; box-shadow: var(--shadow-pop); padding: 6px 4px 0; height: 94px; display: flex; animation: pop-in 0.14s var(--ease); }
+  .fold .lb { font-size: 11px; line-height: 1.18; display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
+  .gpop { position: fixed; z-index: 60; background: var(--surface); border-radius: 8px; box-shadow: var(--shadow-pop); padding: 6px 4px 0; height: 94px; display: flex; animation: fade-in 0.1s; }
   .stack { display: flex; flex-direction: column; gap: 1px; padding-top: 1px; }
-  .glabel { font-size: 10.5px; font-weight: 500; color: var(--text-3); text-align: center; padding: 2px 0 6px; white-space: nowrap; font-stretch: 94%; }
+  .glabel { font-size: 10.5px; color: var(--text-3); text-align: center; padding: 1px 0 5px; white-space: nowrap; }
 </style>

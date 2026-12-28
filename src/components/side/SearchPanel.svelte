@@ -92,13 +92,13 @@
   .field { position: relative; display: flex; align-items: center; }
   .field :global(svg) { position: absolute; left: 8px; color: var(--text-3); }
   .field .input { padding-left: 28px; }
-  .opts { display: flex; gap: 12px; font-size: 12px; color: var(--text-2); }
+  .opts { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--text-2); }
   .opts label { display: flex; gap: 5px; align-items: center; }
   .nav { display: flex; align-items: center; gap: 4px; }
   .count { flex: 1; font-size: 12px; color: var(--text-2); }
   .redact { align-self: flex-start; }
   .results { flex: 1; padding: 6px 8px 12px; }
-  .res { width: 100%; border: 0; background: none; text-align: left; padding: 7px 8px; border-radius: 7px; display: flex; flex-direction: column; gap: 2px; }
+  .res { width: 100%; border: 0; background: none; text-align: left; padding: 7px 8px; border-radius: 5px; display: flex; flex-direction: column; gap: 2px; }
   .res:hover { background: var(--hover); }
   .pg { font-size: 11px; font-weight: 600; color: var(--text-3); }
   .sn { font-size: 12px; line-height: 1.4; color: var(--text-2); }

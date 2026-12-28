@@ -18,7 +18,7 @@
 
 <style>
   .veil { position: fixed; inset: 0; z-index: 110; display: grid; place-items: center; background: rgba(15, 18, 28, 0.12); animation: fade-in 0.2s; cursor: progress; }
-  .card { width: 340px; max-width: calc(100vw - 32px); background: var(--surface); border-radius: 12px; box-shadow: var(--shadow-pop); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; animation: pop-in 0.14s; }
+  .card { width: 340px; max-width: calc(100vw - 32px); background: var(--surface); border-radius: 8px; box-shadow: var(--shadow-pop); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; animation: pop-in 0.14s; }
   .top { display: flex; align-items: center; gap: 10px; }
   .top b { flex: 1; font-weight: 600; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pct { color: var(--text-3); font-size: 12px; }

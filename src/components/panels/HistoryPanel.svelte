@@ -28,9 +28,9 @@
 <style>
   .hint { margin: 0 0 10px; font-size: 12px; color: var(--text-3); line-height: 1.45; }
   .hist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; position: relative; }
-  button { width: 100%; display: grid; grid-template-columns: 16px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 8px; border: 0; background: none; text-align: left; padding: 6px 8px; border-radius: 7px; color: var(--text); }
+  button { width: 100%; display: grid; grid-template-columns: 16px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 8px; border: 0; background: none; text-align: left; padding: 6px 8px; border-radius: 5px; color: var(--text); }
   button:hover { background: var(--hover); }
-  button.cur { background: var(--accent-soft); }
+  button.cur { background: var(--selected); }
   button.future { opacity: 0.5; }
   .dot { grid-row: span 2; width: 12px; height: 12px; border-radius: 50%; margin-top: 2px; border: 1.5px solid var(--text-3); display: grid; place-items: center; color: var(--text-2); }
   button.cur .dot { border-color: var(--accent); background: var(--accent); color: #fff; }

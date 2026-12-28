@@ -1,6 +1,6 @@
 // Gemeinsame PDF-Operationen auf Basis von pdf-lib
 import { PDFDocument, PDFName, PDFArray, degrees, rgb, StandardFonts, type PDFPage, type PDFFont, type PDFEmbeddedPage } from 'pdf-lib';
-import { openPdf, renderPage, canvasBlob } from './pdf';
+import { openPdf, closePdf, renderPage, canvasBlob } from './pdf';
 import { hexToRgb01, MM, sleep, PAPER } from './util';
 
 import { L } from './i18n';
@@ -155,7 +155,7 @@ export async function rasterize(bytes: Uint8Array, idxs: Set<number> | null, opt
     await sleep(0);
   }
   try { const t = pl.getTitle(); if (t) out.setTitle(t); } catch { /* egal */ }
-  src.destroy();
+  void closePdf(src);
   return out.save({ useObjectStreams: true });
 }
 

@@ -191,13 +191,13 @@
   .p { display: flex; flex-direction: column; gap: 18px; }
   section { display: flex; flex-direction: column; gap: 8px; }
   .head { display: flex; justify-content: space-between; align-items: baseline; }
-  h3 { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
+  h3 { margin: 0; font-size: 12px; font-weight: 600; color: var(--text); }
   .muted { color: var(--text-3); font-size: 11px; }
   .hint { margin: 0; font-size: 12px; color: var(--text-3); line-height: 1.45; }
-  .warn { margin: 0; font-size: 12px; line-height: 1.45; padding: 6px 9px; border-radius: 7px; background: color-mix(in srgb, var(--warn) 12%, transparent); }
+  .warn { margin: 0; font-size: 12px; line-height: 1.45; padding: 6px 9px; border-radius: 5px; background: color-mix(in srgb, var(--warn) 12%, transparent); }
   .btns { display: flex; flex-wrap: wrap; gap: 6px; }
-  .files { list-style: none; margin: 0; padding: 4px; max-height: 220px; background: var(--surface); border-radius: 8px; box-shadow: var(--shadow-1); display: flex; flex-direction: column; gap: 1px; }
-  .files li { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto 16px; align-items: center; gap: 6px; padding: 4px 6px; border-radius: 5px; font-size: 12px; }
+  .files { list-style: none; margin: 0; padding: 4px; max-height: 220px; background: var(--surface); border-radius: 5px; box-shadow: var(--shadow-1); display: flex; flex-direction: column; gap: 1px; }
+  .files li { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto 16px; align-items: center; gap: 6px; padding: 4px 6px; border-radius: 4px; font-size: 12px; }
   .files li:hover { background: var(--hover); }
   .st { display: grid; place-items: center; color: var(--text-3); }
   li.ok .st { color: var(--ok, #2a9d55); }
@@ -209,7 +209,7 @@
   .x { border: 0; background: none; padding: 0; color: var(--text-3); display: grid; place-items: center; opacity: 0; }
   li:hover .x { opacity: 1; }
   .spin { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--accent); border-right-color: transparent; animation: spin 0.8s linear infinite; }
-  .step { background: var(--surface); border-radius: 8px; box-shadow: var(--shadow-1); }
+  .step { background: var(--surface); border-radius: 5px; box-shadow: var(--shadow-1); }
   .sh { display: flex; align-items: center; gap: 2px; padding: 3px 4px; }
   .tg { flex: 1; min-width: 0; display: flex; align-items: center; gap: 7px; border: 0; background: none; padding: 4px 4px; font-size: 12.5px; font-weight: 500; text-align: left; color: var(--text); }
   .tg span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

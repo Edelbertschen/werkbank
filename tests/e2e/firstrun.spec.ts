@@ -31,7 +31,7 @@ test.describe('Willkommen', () => {
     await app.page.waitForFunction(() => (window as any).__wb);
     const sp = await app.page.evaluate(() => (window as any).__splash);
     expect(sp.theme).toBe('dark');
-    expect(sp.bg).toBe('rgb(17, 20, 21)');
+    expect(sp.bg).toBe('rgb(31, 32, 34)');
     // Splash verschwindet, sobald die App bereit ist
     await expect(app.page.locator('#splash')).toHaveCount(0);
   });

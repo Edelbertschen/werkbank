@@ -60,31 +60,37 @@
 </header>
 
 <style>
-  .titlebar { height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: var(--win); min-width: 0; }
-  .titlebar.mac { padding-left: 82px; height: 42px; }
-  .quick { display: flex; align-items: center; gap: 2px; flex: none; }
-  .brand { width: 28px; height: 28px; border-radius: 8px; border: 0; padding: 3px; background: none; margin-right: 6px; display: grid; place-items: center; transition: background-color 0.12s; }
-  .brand img { width: 21px; height: 21px; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.12)); }
-  .brand:hover, .brand.on { background: var(--hover); }
-  .qa { width: 28px; height: 28px; border: 0; background: none; border-radius: 7px; display: grid; place-items: center; color: var(--text-2); transition: background-color 0.12s, color 0.12s; }
-  .qa:hover:not(:disabled) { background: var(--hover); color: var(--text); }
-  .qa:disabled { opacity: 0.32; }
-  /* Dokument-Reiter: der aktive liegt als Blatt auf dem Chrom */
-  .tabs { flex: 1; display: flex; align-items: center; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; height: 100%; padding: 0 6px; }
+  .titlebar { height: 42px; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: var(--chrome); color: var(--chrome-text); min-width: 0; }
+  .titlebar.mac { padding-left: 82px; }
+  .titlebar :focus-visible { box-shadow: inset 0 0 0 2px var(--chrome-text); }
+  .quick { display: flex; align-items: center; gap: 1px; flex: none; }
+  .brand { width: 30px; height: 28px; border-radius: 5px; border: 0; padding: 0; background: none; margin-right: 4px; display: grid; place-items: center; }
+  .brand img { width: 20px; height: 20px; }
+  .brand:hover, .brand.on { background: var(--chrome-hover); }
+  .qa { width: 28px; height: 28px; border: 0; background: none; border-radius: 5px; display: grid; place-items: center; color: var(--chrome-text-2); flex: none; }
+  .qa:hover:not(:disabled) { background: var(--chrome-hover); color: var(--chrome-text); }
+  .qa:disabled { opacity: 0.38; }
+  /* Dokument-Reiter: der aktive geht nahtlos in die Bandleiste über */
+  .tabs { flex: 1; display: flex; align-items: flex-end; gap: 1px; min-width: 0; overflow-x: auto; scrollbar-width: none; height: 100%; padding: 0 4px; }
   .tabs::-webkit-scrollbar { display: none; }
-  .tab { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 6px 0 12px; border-radius: 8px; min-width: 0; max-width: 240px; flex: 0 1 auto; color: var(--text-2); font-weight: 550; position: relative; transition: background-color 0.12s, color 0.12s; }
-  .tab:hover { background: var(--hover); color: var(--text); }
-  .tab.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-2); }
+  .tab { display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 6px 0 13px; border-radius: 6px 6px 0 0; min-width: 0; max-width: 240px; flex: 0 1 auto; color: var(--chrome-text-2); font-weight: 500; font-size: 12.5px; }
+  /* feine Trennlinie zwischen ruhenden Reitern */
+  .tab { position: relative; }
+  .tab:not(.active, :hover, :has(+ .active))::after { content: ''; position: absolute; right: -1px; top: 10px; bottom: 10px; width: 1px; background: var(--chrome-line); }
+  .tab:hover { background: var(--chrome-hover); color: var(--chrome-text); }
+  .tab.active { background: var(--bar); color: var(--text); }
   .tab .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-  .tab .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; box-shadow: 0 0 0 2px var(--accent-soft); }
-  .tab .x { width: 20px; height: 20px; border: 0; background: none; border-radius: 5px; display: grid; place-items: center; color: var(--text-3); flex: none; opacity: 0; transition: opacity 0.12s; }
-  .tab:hover .x, .tab.active .x { opacity: 1; }
-  .tab .x:hover { background: var(--pressed); color: var(--text); }
-  .newtab { width: 26px; height: 26px; border: 0; background: none; border-radius: 7px; color: var(--text-2); display: grid; place-items: center; flex: none; }
-  .newtab:hover { background: var(--hover); color: var(--text); }
-  .search { flex: none; display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 8px 0 10px; border-radius: 9px; border: 0; background: var(--hover); color: var(--text-3); width: 240px; transition: background-color 0.12s, box-shadow 0.12s; }
+  .tab .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+  .tab.active .dot { background: var(--accent); }
+  .tab .x { width: 20px; height: 20px; border: 0; background: none; border-radius: 4px; display: grid; place-items: center; color: inherit; flex: none; opacity: 0; }
+  .tab:hover .x, .tab.active .x, .tab .x:focus-visible { opacity: 0.7; }
+  .tab .x:hover { background: var(--chrome-hover); opacity: 1; }
+  .tab.active .x:hover { background: var(--pressed); }
+  .newtab { width: 28px; height: 28px; border: 0; background: none; border-radius: 5px; color: var(--chrome-text-2); display: grid; place-items: center; flex: none; margin: 0 0 3px 3px; }
+  .newtab:hover { background: var(--chrome-hover); color: var(--chrome-text); }
+  .search { flex: none; display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 9px; border-radius: 5px; border: 0.5px solid var(--chrome-line); background: rgba(255, 255, 255, 0.06); color: var(--chrome-text-2); width: 230px; }
   .search span { flex: 1; text-align: left; font-size: 12.5px; }
-  .search kbd { font: 500 11px var(--font); color: var(--text-3); padding: 1px 6px; border-radius: 5px; background: var(--surface); box-shadow: var(--shadow-1); }
-  .search:hover { background: var(--surface); box-shadow: var(--shadow-1); color: var(--text-2); }
+  .search kbd { font: 500 11.5px var(--font); color: inherit; }
+  .search:hover { background: var(--chrome-hover); color: var(--chrome-text); }
   @media (max-width: 1050px) { .search { width: auto; } .search span, .search kbd { display: none; } }
 </style>

@@ -16,14 +16,14 @@
     </script>
     <style>
       /* Splash: steht, bis die Oberfläche bereit ist; Farben wie das Fensterchrom */
-      #splash { --sp-bg: #E9ECEB; --sp-fg: #111819; --sp-track: rgba(17, 33, 36, 0.08); --sp-accent: #0B6E7B; --sp-glow: rgba(4, 40, 46, 0.28);
+      #splash { --sp-bg: #EFEFF0; --sp-fg: #1A1B1D; --sp-track: rgba(0, 0, 0, 0.1); --sp-accent: #0A6574;
         position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; background: var(--sp-bg); color: var(--sp-fg);
         transition: opacity 0.42s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.42s cubic-bezier(0.2, 0.7, 0.2, 1); }
-      @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) #splash { --sp-bg: #111415; --sp-fg: #E9EEED; --sp-track: rgba(220, 240, 238, 0.08); --sp-accent: #3FB3C2; --sp-glow: rgba(63, 179, 194, 0.22); } }
-      :root[data-theme='dark'] #splash { --sp-bg: #111415; --sp-fg: #E9EEED; --sp-track: rgba(220, 240, 238, 0.08); --sp-accent: #3FB3C2; --sp-glow: rgba(63, 179, 194, 0.22); }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) #splash { --sp-bg: #1F2022; --sp-fg: #ECEDEE; --sp-track: rgba(255, 255, 255, 0.12); --sp-accent: #45B0BF; } }
+      :root[data-theme='dark'] #splash { --sp-bg: #1F2022; --sp-fg: #ECEDEE; --sp-track: rgba(255, 255, 255, 0.12); --sp-accent: #45B0BF; }
       #splash .sp-in { display: flex; flex-direction: column; align-items: center; gap: 22px; transform: translateY(-14px); }
-      #splash img { width: 84px; height: 84px; filter: drop-shadow(0 10px 26px var(--sp-glow)); animation: sp-mark 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-      #splash .sp-word { height: 30px; width: auto; animation: sp-rise 0.7s 0.08s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+      #splash img { width: 72px; height: 72px; animation: sp-mark 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+      #splash .sp-word { height: 24px; width: auto; animation: sp-rise 0.7s 0.08s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
       #splash .sp-bar { position: relative; width: 132px; height: 2px; border-radius: 2px; overflow: hidden; background: var(--sp-track); animation: sp-rise 0.6s 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
       #splash .sp-bar i { position: absolute; top: 0; bottom: 0; width: 40%; border-radius: 2px; background: var(--sp-accent); animation: sp-run 1.25s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
       #splash.out { opacity: 0; transform: scale(1.015); pointer-events: none; }

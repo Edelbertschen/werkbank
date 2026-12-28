@@ -84,7 +84,7 @@
   .err { color: var(--danger); margin: 0; }
   .none { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px; color: var(--text-3); text-align: center; }
   .none p { margin: 0; font-size: 12.5px; }
-  .sig { border-radius: 10px; background: var(--surface); box-shadow: var(--shadow-1); overflow: hidden; }
+  .sig { border-radius: 6px; background: var(--surface); box-shadow: var(--shadow-1); overflow: hidden; }
   .head { display: flex; align-items: center; gap: 8px; padding: 9px 12px; font-size: 13px; }
   .sig.ok .head { background: color-mix(in srgb, var(--ok) 12%, transparent); color: color-mix(in srgb, var(--ok) 75%, var(--text)); }
   .sig.warn .head { background: color-mix(in srgb, var(--warn) 13%, transparent); color: color-mix(in srgb, var(--warn) 70%, var(--text)); }
@@ -93,7 +93,7 @@
   dt { color: var(--text-3); }
   dd { margin: 0; overflow-wrap: anywhere; }
   .trust { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
-  h3 { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
+  h3 { margin: 0; font-size: 12px; font-weight: 600; color: var(--text); }
   .hint { margin: 0; font-size: 11.5px; color: var(--text-3); line-height: 1.45; }
   .row { display: flex; align-items: center; gap: 8px; }
   .tn { font-size: 12px; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -137,10 +137,10 @@
   .org { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--canvas); }
   .bar { display: flex; align-items: center; gap: 8px; padding: 10px 16px 10px 22px; background: var(--bar); border-bottom: 0.5px solid var(--line); flex-wrap: wrap; }
   .title { display: flex; align-items: baseline; gap: 10px; margin-right: 14px; }
-  h2 { margin: 0; font: 620 15px/1.2 var(--font-brand); letter-spacing: -0.01em; }
+  h2 { margin: 0; font: 600 15px/1.2 var(--font); letter-spacing: -0.01em; }
   .title .num { font-size: 12px; color: var(--text-3); }
-  .pick { display: flex; gap: 2px; padding: 2px; border-radius: 8px; background: var(--hover); }
-  .pick button { border: 0; background: none; padding: 3px 10px; border-radius: 6px; font-size: 12px; color: var(--text-2); }
+  .pick { display: flex; gap: 2px; padding: 2px; border-radius: 5px; background: var(--hover); }
+  .pick button { border: 0; background: none; padding: 3px 10px; border-radius: 5px; font-size: 12px; color: var(--text-2); }
   .pick button:hover { background: var(--surface); color: var(--text); box-shadow: var(--shadow-1); }
   .sep { width: 0.5px; height: 18px; background: var(--line-strong); margin: 0 4px; }
   .grow { flex: 1; }
@@ -148,10 +148,10 @@
   .zoom input { width: 96px; accent-color: var(--accent); }
 
   .grid { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--size), 1fr)); gap: 30px 22px; padding: 30px 32px 120px; align-content: start; }
-  .cell { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 6px; border-radius: 12px; cursor: default; }
-  .frame { position: relative; width: 100%; max-width: var(--size); border-radius: 3px; box-shadow: 0 0 0 0.5px rgba(14, 28, 30, 0.14), 0 2px 6px rgba(14, 28, 30, 0.08); outline: 2px solid transparent; outline-offset: 5px;
+  .cell { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 6px; border-radius: 8px; cursor: default; }
+  .frame { position: relative; width: 100%; max-width: var(--size); border-radius: 3px; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.08); outline: 2px solid transparent; outline-offset: 5px;
     transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), outline-color 0.12s; }
-  .cell:hover .frame { transform: translateY(-2px); box-shadow: 0 0 0 0.5px rgba(14, 28, 30, 0.16), 0 8px 20px rgba(14, 28, 30, 0.14); }
+  .cell:hover .frame { box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.3), 0 3px 10px rgba(0, 0, 0, 0.16); }
   .cell.sel .frame { outline-color: var(--accent); }
   .tick { position: absolute; top: -11px; left: -11px; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--on-accent, #fff); display: grid; place-items: center; box-shadow: 0 0 0 2.5px var(--canvas); }
   .cap { display: flex; gap: 7px; align-items: center; font-size: 11.5px; color: var(--text-2); }
@@ -162,11 +162,11 @@
   .hint { margin: 0; padding: 7px 22px; font-size: 11.5px; color: var(--text-3); background: var(--bar); border-top: 0.5px solid var(--line); }
 
   /* Auswahlleiste: schwebt über dem Raster, solange etwas ausgewählt ist */
-  .selbar { position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; padding: 5px 6px 5px 14px; border-radius: 14px;
+  .selbar { position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; padding: 5px 6px 5px 14px; border-radius: 8px;
     background: var(--raised); box-shadow: var(--shadow-2), 0 0 0 0.5px var(--line-strong); animation: rise 0.2s var(--ease); white-space: nowrap; z-index: 4; }
   @keyframes rise { from { opacity: 0; transform: translate(-50%, 8px); } }
   .count { font-size: 12.5px; font-weight: 600; color: var(--accent-text); padding-right: 4px; }
-  .ib, .tb { border: 0; background: none; height: 30px; border-radius: 8px; color: var(--text-2); display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; }
+  .ib, .tb { border: 0; background: none; height: 30px; border-radius: 5px; color: var(--text-2); display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; }
   .ib { width: 30px; justify-content: center; }
   .tb { padding: 0 10px; }
   .ib:hover, .tb:hover:not(:disabled) { background: var(--hover); color: var(--text); }

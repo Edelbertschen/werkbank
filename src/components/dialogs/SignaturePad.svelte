@@ -123,8 +123,8 @@
 
 <style>
   .sp { display: flex; flex-direction: column; gap: 12px; }
-  h2 { margin: 0; font: 620 15px var(--font-brand); }
-  .padwrap { position: relative; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px var(--line-strong); }
+  h2 { margin: 0; font: 600 15px var(--font); }
+  .padwrap { position: relative; border-radius: 6px; background: #fff; box-shadow: inset 0 0 0 1px var(--line-strong); }
   .pad { width: 100%; height: 170px; display: block; touch-action: none; cursor: crosshair; }
   .line { position: absolute; left: 24px; right: 24px; bottom: 40px; border-bottom: 1px dashed #c8ccd4; pointer-events: none; }
   .ph { position: absolute; inset: 0; display: grid; place-items: center; color: #9aa0aa; font-size: 12.5px; pointer-events: none; }
@@ -133,19 +133,19 @@
   .sw { width: 18px; height: 18px; border-radius: 50%; border: 0; }
   .sw[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--accent); }
   .fonts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .font { height: 54px; border: 0; border-radius: 8px; background: #fff; color: #13235F; font-size: 26px; box-shadow: inset 0 0 0 1px var(--line-strong); overflow: hidden; white-space: nowrap; padding: 0 10px; }
+  .font { height: 54px; border: 0; border-radius: 5px; background: #fff; color: #13235F; font-size: 26px; box-shadow: inset 0 0 0 1px var(--line-strong); overflow: hidden; white-space: nowrap; padding: 0 10px; }
   .font.on { box-shadow: inset 0 0 0 2px var(--accent); }
-  .img { min-height: 120px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px var(--line-strong); display: grid; place-items: center; padding: 12px; }
+  .img { min-height: 120px; border-radius: 6px; background: #fff; box-shadow: inset 0 0 0 1px var(--line-strong); display: grid; place-items: center; padding: 12px; }
   .img img { max-height: 140px; max-width: 100%; }
   .hint { margin: 0; font-size: 12px; color: var(--text-3); text-align: center; }
   .saved { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .sv { position: relative; }
-  .use { width: 100%; height: 76px; border: 0; border-radius: 9px; background: #fff; box-shadow: inset 0 0 0 1px var(--line-strong); padding: 8px; display: grid; place-items: center;
+  .use { width: 100%; height: 76px; border: 0; border-radius: 6px; background: #fff; box-shadow: inset 0 0 0 1px var(--line-strong); padding: 8px; display: grid; place-items: center;
     /* feste Zelle, damit das Bild sich an der Kachel misst und nicht an seiner eigenen Größe */
     grid-template: minmax(0, 1fr) / minmax(0, 1fr); overflow: hidden; }
   .use:hover { box-shadow: inset 0 0 0 2px var(--accent); }
   .use img { width: 100%; height: 100%; object-fit: scale-down; }
-  .del { position: absolute; top: 4px; right: 4px; width: 20px; height: 20px; border: 0; border-radius: 5px; background: rgba(255, 255, 255, 0.9); color: #555; display: grid; place-items: center; }
+  .del { position: absolute; top: 4px; right: 4px; width: 20px; height: 20px; border: 0; border-radius: 4px; background: rgba(255, 255, 255, 0.9); color: #555; display: grid; place-items: center; }
   .keep { display: flex; gap: 7px; align-items: center; font-size: 12px; color: var(--text-2); }
   .buttons { display: flex; justify-content: flex-end; gap: 8px; }
 </style>

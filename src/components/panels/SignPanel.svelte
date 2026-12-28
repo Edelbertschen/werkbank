@@ -136,11 +136,11 @@
 <style>
   .p { display: flex; flex-direction: column; gap: 18px; }
   section { display: flex; flex-direction: column; gap: 7px; }
-  h3 { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
-  .cert { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 10px; border-radius: 8px; background: var(--surface); box-shadow: var(--shadow-1); }
+  h3 { margin: 0; font-size: 12px; font-weight: 600; color: var(--text); }
+  .cert { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 10px; border-radius: 5px; background: var(--surface); box-shadow: var(--shadow-1); }
   .cert .ic { color: var(--accent-text); display: grid; }
   .cert .n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; }
-  .info { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--text-2); background: var(--accent-softer); padding: 8px 10px; border-radius: 8px; }
+  .info { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--text-2); background: var(--accent-softer); padding: 8px 10px; border-radius: 5px; }
   .info b { color: var(--text); font-size: 13px; }
   .bad { color: var(--danger); }
   .err { margin: 0; color: var(--danger); font-size: 12px; }
@@ -150,7 +150,7 @@
   .check input { accent-color: var(--accent); }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .hands { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .hands button { height: 44px; border: 0; border-radius: 6px; background: #fff; box-shadow: inset 0 0 0 1px var(--line-strong); padding: 4px; display: grid; place-items: center; }
+  .hands button { height: 44px; border: 0; border-radius: 5px; background: #fff; box-shadow: inset 0 0 0 1px var(--line-strong); padding: 4px; display: grid; place-items: center; }
   .hands button.on { box-shadow: inset 0 0 0 2px var(--accent); }
   .hands img { max-height: 100%; max-width: 100%; }
   .hint { margin: 0; font-size: 11.5px; color: var(--text-3); line-height: 1.45; }

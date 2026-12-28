@@ -22,7 +22,8 @@ export default defineConfig({
   preview: { port: 4173, headers: isolation },
   worker: { format: 'es' },
   build: {
-    target: ['safari15', 'chrome100', 'edge100', 'firefox115'],
+    // macOS ab 26 (Safari 26); safari18 deckt das WebKitGTK aktueller Linux-Systeme mit ab
+    target: ['safari18', 'chrome125', 'edge125', 'firefox128'],
     chunkSizeWarningLimit: 6000,
     sourcemap: false,
     reportCompressedSize: false,

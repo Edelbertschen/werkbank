@@ -59,13 +59,13 @@
 
 <style>
   .st { display: flex; flex-direction: column; gap: 14px; }
-  h2 { margin: 0; font: 620 15px var(--font-brand); }
+  h2 { margin: 0; font: 600 15px var(--font); }
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-  .stamp { height: 46px; border: 3px solid currentColor; border-radius: 6px; background: #fff; font: 800 15px var(--font); letter-spacing: 0.12em; }
+  .stamp { height: 46px; border: 3px solid currentColor; border-radius: 5px; background: #fff; font: 800 15px var(--font); letter-spacing: 0.12em; }
   .stamp.round { border-radius: 23px; }
   .stamp:hover { box-shadow: 0 0 0 3px var(--accent-soft); }
   .row { display: flex; gap: 8px; align-items: center; }
-  .color { width: 36px; height: 28px; border: 0.5px solid var(--line-strong); border-radius: 6px; padding: 2px; background: var(--surface); flex: none; }
+  .color { width: 36px; height: 28px; border: 0.5px solid var(--line-strong); border-radius: 5px; padding: 2px; background: var(--surface); flex: none; }
   .opts { display: flex; align-items: center; gap: 14px; font-size: 12px; color: var(--text-2); flex-wrap: wrap; }
   .opts label { display: flex; gap: 6px; align-items: center; }
   .opts .input { width: 140px; height: 24px; }

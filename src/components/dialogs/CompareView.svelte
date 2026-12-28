@@ -1,7 +1,7 @@
 <script lang="ts">
   import { L, intlLocale } from '../../lib/i18n';
   import { onMount } from 'svelte';
-  import { openPdf, renderPage, pageTexts, type PDFDocumentProxy } from '../../lib/pdf';
+  import { openPdf, closePdf, renderPage, pageTexts, type PDFDocumentProxy } from '../../lib/pdf';
   import { diffWordsWithSpace } from 'diff';
   import * as I from '../../lib/icons';
 
@@ -33,7 +33,7 @@
       loading = false;
       draw();
     })();
-    return () => { A?.destroy(); B?.destroy(); };
+    return () => { void closePdf(A); void closePdf(B); };
   });
 
   async function canvasFor(doc: PDFDocumentProxy | null, n: number, w: number) {
@@ -119,15 +119,15 @@
 <style>
   .cv { display: flex; flex-direction: column; height: min(84vh, 900px); margin: -20px -20px -16px; }
   header { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 0.5px solid var(--line); }
-  h2 { margin: 0; font: 620 15px var(--font-brand); }
+  h2 { margin: 0; font: 600 15px var(--font); }
   .grow { flex: 1; }
   .pg { font-size: 12px; color: var(--text-2); min-width: 100px; text-align: center; }
   .main { flex: 1; display: flex; min-height: 0; }
   .side { width: 190px; flex: none; border-right: 0.5px solid var(--line); padding: 10px; background: var(--panel); }
-  h3 { margin: 0 0 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
-  .side button { width: 100%; display: flex; flex-direction: column; gap: 4px; border: 0; background: none; padding: 6px 8px; border-radius: 6px; text-align: left; font-size: 12px; }
+  h3 { margin: 0 0 8px; font-size: 12px; font-weight: 600; color: var(--text); }
+  .side button { width: 100%; display: flex; flex-direction: column; gap: 4px; border: 0; background: none; padding: 6px 8px; border-radius: 5px; text-align: left; font-size: 12px; }
   .side button:hover { background: var(--hover); }
-  .side button.on { background: var(--accent-soft); }
+  .side button.on { background: var(--selected); }
   .bar { height: 3px; border-radius: 2px; background: var(--selected); overflow: hidden; }
   .bar i { display: block; height: 100%; background: var(--brand); }
   .muted { color: var(--text-3); font-size: 12px; margin: 0; }
@@ -139,8 +139,8 @@
   .red { color: #d23; } .blue { color: #26e; }
   .cvs { min-width: 0; }
   .cvs :global(canvas) { max-width: 100%; height: auto; display: block; background: #fff; box-shadow: var(--shadow-page); margin: 0 auto; }
-  .cvs :global(.miss) { padding: 40px; text-align: center; color: var(--text-3); background: var(--surface); border-radius: 6px; }
-  .text { background: var(--surface); padding: 18px 22px; border-radius: 8px; box-shadow: var(--shadow-1); white-space: pre-wrap; line-height: 1.6; font-size: 13px; max-width: 860px; margin: 0 auto; user-select: text; }
+  .cvs :global(.miss) { padding: 40px; text-align: center; color: var(--text-3); background: var(--surface); border-radius: 5px; }
+  .text { background: var(--surface); padding: 18px 22px; border-radius: 5px; box-shadow: var(--shadow-1); white-space: pre-wrap; line-height: 1.6; font-size: 13px; max-width: 860px; margin: 0 auto; user-select: text; }
   .text :global(ins) { background: rgba(38, 102, 238, 0.16); color: #1747b8; text-decoration: none; border-radius: 2px; }
   .text :global(del) { background: rgba(222, 46, 46, 0.14); color: #b02020; border-radius: 2px; }
 </style>

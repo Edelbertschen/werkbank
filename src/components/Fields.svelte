@@ -141,20 +141,21 @@
 
 <style>
   .fields { display: flex; flex-direction: column; gap: 14px; }
-  h3 { margin: 6px 0 -4px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
+  h3 { margin: 6px 0 -4px; font-size: 12px; font-weight: 600; color: var(--text); }
   .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .field :global(.seg) { align-self: flex-start; max-width: 100%; }
   .lbl { font-size: 12px; font-weight: 500; color: var(--text-2); display: flex; justify-content: space-between; }
   .val { color: var(--text-3); font-weight: 400; }
   .hint { margin: 0; font-size: 11.5px; color: var(--text-3); line-height: 1.45; }
   .hint.inset { margin: -8px 0 0 24px; }
-  .note { margin: 0; font-size: 12px; line-height: 1.5; color: var(--text-2); background: var(--surface); border-radius: 8px; padding: 9px 11px; box-shadow: var(--shadow-1); }
+  .note { margin: 0; font-size: 12px; line-height: 1.5; color: var(--text-2); background: var(--surface); border-radius: 5px; padding: 9px 11px; box-shadow: var(--shadow-1); }
   .note.warn { box-shadow: inset 3px 0 0 var(--warn), var(--shadow-1); }
   .check { display: flex; gap: 9px; align-items: flex-start; font-size: 12.5px; line-height: 1.4; }
   .check input { margin: 2px 0 0; accent-color: var(--accent); flex: none; }
   .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-  .color { width: 40px; height: 26px; border: 0.5px solid var(--line-strong); border-radius: 6px; padding: 2px; background: var(--surface); }
+  .color { width: 40px; height: 26px; border: 0.5px solid var(--line-strong); border-radius: 5px; padding: 2px; background: var(--surface); }
   .range { width: 100%; accent-color: var(--accent); }
-  .pos { display: inline-flex; flex-direction: column; gap: 4px; padding: 6px; border-radius: 8px; background: var(--surface); box-shadow: var(--shadow-1); width: 120px; }
+  .pos { display: inline-flex; flex-direction: column; gap: 4px; padding: 6px; border-radius: 5px; background: var(--surface); box-shadow: var(--shadow-1); width: 120px; }
   .prow { display: flex; justify-content: space-between; }
   .pmid { height: 34px; border: 1px dashed var(--line-strong); border-radius: 3px; margin: 0 6px; }
   .pos button { width: 26px; height: 18px; border: 0; background: none; display: grid; place-items: center; border-radius: 4px; }
@@ -164,7 +165,7 @@
   .quad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
   .qi { display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: var(--text-3); }
   .flist { display: flex; flex-direction: column; gap: 4px; }
-  .fi { display: flex; align-items: center; gap: 6px; padding: 5px 6px 5px 8px; border-radius: 7px; background: var(--surface); box-shadow: var(--shadow-1); color: var(--text-2); font-size: 12px; }
+  .fi { display: flex; align-items: center; gap: 6px; padding: 5px 6px 5px 8px; border-radius: 5px; background: var(--surface); box-shadow: var(--shadow-1); color: var(--text-2); font-size: 12px; }
   .fi .n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
   .fi .s { font-size: 11px; color: var(--text-3); }
   .fi .ord { width: 16px; text-align: right; color: var(--accent-text); font-weight: 600; font-size: 11px; }
@@ -174,6 +175,6 @@
   .ib:disabled { opacity: 0.3; }
   .chip { max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
   .chips { display: flex; flex-wrap: wrap; gap: 5px; }
-  .chipt { border: 0.5px solid var(--line-strong); background: var(--surface); border-radius: 999px; height: 24px; padding: 0 10px; font-size: 12px; }
+  .chipt { border: 0.5px solid var(--line-strong); background: var(--surface); border-radius: 5px; height: 24px; padding: 0 10px; font-size: 12px; }
   .chipt[aria-pressed="true"] { background: var(--accent); border-color: transparent; color: var(--on-accent); }
 </style>

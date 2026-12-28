@@ -53,7 +53,7 @@
         {#if top.spec.fields?.length}<div class="fields"><Fields fields={top.spec.fields} bind:values /></div>{/if}
         <div class="buttons">
           {#each top.spec.buttons || [{ label: 'OK', value: 'ok', primary: true }] as b (b.value)}
-            <button class="btn" class:primary={b.primary || b.danger} class:danger={b.danger} onclick={() => press(b.value)}>{b.label}</button>
+            <button class="btn" class:primary={b.primary || (b.danger && !top.spec.buttons?.some(x => x.primary))} class:danger={b.danger} onclick={() => press(b.value)}>{b.label}</button>
           {/each}
         </div>
       {/if}
@@ -62,13 +62,14 @@
 {/if}
 
 <style>
-  .dialog-veil { position: fixed; inset: 0; z-index: 100; background: rgba(10, 20, 22, 0.3); backdrop-filter: blur(3px); display: grid; place-items: center; padding: 24px; animation: fade-in 0.14s; }
-  .dialog { max-width: 100%; max-height: calc(100vh - 48px); overflow: auto; background: var(--surface); border-radius: 16px; box-shadow: var(--shadow-pop); padding: 22px 22px 18px; animation: pop-in 0.18s var(--ease); }
-  .head { display: flex; gap: 14px; align-items: flex-start; }
-  .ic { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; flex: none; background: var(--accent-soft); color: var(--accent); }
-  .ic.warn { background: color-mix(in srgb, var(--warn) 14%, transparent); color: var(--warn); }
+  .dialog-veil { position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0.36); display: grid; place-items: center; padding: 24px; animation: fade-in 0.14s; }
+  /* pdf.js bringt eigene Stile für .dialog mit – hier ausdrücklich zurückgesetzt */
+  div.dialog { border: 0; color: var(--text); font: 400 13px/1.42 var(--font); max-width: 100%; max-height: calc(100vh - 48px); overflow: auto; background: var(--surface); border-radius: 8px; box-shadow: var(--shadow-pop); padding: 20px 20px 16px; animation: fade-in 0.12s; }
+  .head { display: flex; gap: 12px; align-items: flex-start; }
+  .ic { display: grid; place-items: center; flex: none; color: var(--text-2); margin-top: 1px; }
+  .ic.warn { color: var(--warn); }
   .tx { flex: 1; min-width: 0; }
-  h2 { margin: 2px 0 6px; font: 620 16.5px/1.3 var(--font-brand); letter-spacing: -0.015em; }
+  h2 { margin: 0 0 5px; font: 600 15px/1.4 var(--font); }
   p { margin: 0 0 4px; color: var(--text-2); line-height: 1.5; font-size: 13px; }
   .detail { font-size: 12px; color: var(--text-3); white-space: pre-wrap; }
   .fields { margin: 16px 0 4px; }

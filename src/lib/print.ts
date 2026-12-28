@@ -1,7 +1,7 @@
 // Drucken: Seiten als Bilder in einen Druckbereich legen und den Druckdialog des Systems öffnen
 import { active, toast } from './app.svelte';
 import { withBusy } from './actions';
-import { openPdf, renderPage, canvasBlob } from './pdf';
+import { openPdf, closePdf, renderPage, canvasBlob } from './pdf';
 import { printView } from './platform';
 import { dialog } from './dialogs.svelte';
 import { parseRange } from './util';
@@ -40,7 +40,7 @@ export async function printDoc() {
       const img = document.createElement('img'); img.src = url; sheet.append(img); host.append(sheet);
       progress((k + 1) / idx.length, L("Seite {0}", i + 1));
     }
-    pdf.destroy();
+    void closePdf(pdf);
     document.body.append(host);
     await Promise.all([...host.querySelectorAll('img')].map(im => (im as HTMLImageElement).decode().catch(() => {})));
   });

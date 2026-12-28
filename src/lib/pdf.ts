@@ -1,4 +1,4 @@
-// pdf.js-Anbindung (Legacy-Build: läuft auch in älteren WebKit-Versionen von macOS)
+// pdf.js-Anbindung (Legacy-Build: läuft auch im etwas älteren WebKitGTK unter Linux)
 import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf.mjs';
 import workerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
 import type { PDFDocumentProxy } from 'pdfjs-dist/types/src/display/api';
@@ -6,14 +6,6 @@ import type { PDFDocumentProxy } from 'pdfjs-dist/types/src/display/api';
 import { L } from './i18n';
 pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl;
 (globalThis as any).pdfjsLib = pdfjsLib;
-
-// pdf.js 5.4 führt die Seitenzahl in einem globalen Singleton (PagesMapper) – bei mehreren
-// offenen Dokumenten scheitert getPage() dann an der Seitenzahl des zuletzt angezeigten.
-// Werkbank nutzt das Umsortieren von pdf.js nicht, daher wird die Prüfung neutralisiert.
-{
-  const PM = (pdfjsLib as any).PagesMapper;
-  if (PM?.prototype) Object.defineProperty(PM.prototype, 'pagesNumber', { configurable: true, get: () => Number.MAX_SAFE_INTEGER, set: () => {} });
-}
 
 export { pdfjsLib };
 export type { PDFDocumentProxy };
@@ -28,6 +20,9 @@ export const PDFJS_ASSETS = {
 export class PasswordNeeded extends Error {
   constructor(public retry: boolean) { super(retry ? L("Falsches Passwort") : L("Passwort nötig")); }
 }
+
+/** Dokument schließen und seinen Speicher freigeben */
+export function closePdf(pdf: PDFDocumentProxy | null | undefined): Promise<void> { return pdf ? pdf.loadingTask.destroy() : Promise.resolve(); }
 
 /** Liegt der Fehler an der Datei selbst? pdf.js meldet alles, was beim Lesen der Datei schiefgeht,
  *  als InvalidPDFException oder (aus dem Worker) UnknownErrorException. Andere Fehler – etwa ein
@@ -44,9 +39,9 @@ export async function openPdf(bytes: Uint8Array, password?: string): Promise<PDF
     cMapUrl: PDFJS_ASSETS.cMapUrl,
     cMapPacked: true,
     standardFontDataUrl: PDFJS_ASSETS.standardFontDataUrl,
+    fontExtraProperties: true, // Name und Schnitt der Originalschrift – für die Textbearbeitung nötig
     wasmUrl: PDFJS_ASSETS.wasmUrl,
     iccUrl: PDFJS_ASSETS.iccUrl,
-    isEvalSupported: false,
     enableXfa: false,
     useSystemFonts: false,
   });

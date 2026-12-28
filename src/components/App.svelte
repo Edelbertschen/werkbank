@@ -136,11 +136,11 @@
   {#if !viewer.presenting && !(app.reading && doc)}
     <TitleBar />
     <!-- Ohne Dokument hat die Bandleiste nichts zu tun: die Startseite bietet die Einstiege -->
-    {#if doc}<Ribbon />{:else}<div class="ribbon-gap"></div>{/if}
+    {#if doc && !app.backstage}<Ribbon />{:else}<div></div>{/if}
   {/if}
   <div class="work">
-    {#if doc && !viewer.presenting && !app.reading}<Rail />{/if}
-    {#if doc && app.sidebar && !viewer.presenting && !app.reading}<Sidebar {doc} />{/if}
+    {#if doc && !app.backstage && !viewer.presenting && !app.reading}<Rail />{/if}
+    {#if doc && app.sidebar && !app.backstage && !viewer.presenting && !app.reading}<Sidebar {doc} />{/if}
     <main class="center">
       <div class="viewer-area" class:hidden={!doc || app.backstage || app.organize}>
         <ViewerHost />
@@ -177,28 +177,22 @@
 <style>
   .app { height: 100%; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); background: var(--win); }
   .app.presenting { grid-template-rows: minmax(0, 1fr); background: #000; }
-  /* Arbeitsbereich: Seitenleiste, Dokumentfläche und Aufgabenbereich liegen als Blätter auf dem Fensterchrom */
-  .ribbon-gap { height: 4px; }
   /* Lesemodus: nur die Seiten, oben ein dezenter Hinweis zum Beenden */
-  .app.reading .work { padding: 0; gap: 0; }
-  .app.reading :global(.center) { border-radius: 0; }
-  .readchip { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 4px 0 14px; border-radius: 999px;
-    background: color-mix(in srgb, var(--raised) 88%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: var(--shadow-2), 0 0 0 0.5px var(--line-strong);
-    font-size: 12px; color: var(--text-2); opacity: 0.35; transition: opacity 0.2s; }
-  .readchip:hover { opacity: 1; }
-  .readchip button { display: flex; align-items: center; gap: 7px; height: 24px; padding: 0 6px 0 10px; border: 0; border-radius: 999px; background: var(--hover); color: var(--text); font-size: 12px; }
-  .readchip kbd { font: 500 10.5px var(--font); color: var(--text-3); padding: 0 5px; border-radius: 4px; background: var(--surface); }
-  .work { display: flex; gap: 8px; padding: 0 8px 0 0; min-height: 0; min-width: 0; }
-  .center { flex: 1; position: relative; min-width: 0; min-height: 0; background: var(--canvas); border-radius: 12px; overflow: hidden; box-shadow: inset 0 0 0 0.5px var(--line); }
-  .work:not(:has(:global(.rail))) { padding-left: 8px; }
+  .readchip { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 4px 0 12px; border-radius: 6px;
+    background: var(--raised); box-shadow: var(--shadow-2); font-size: 12px; color: var(--text-2); opacity: 0.4; transition: opacity 0.2s; }
+  .readchip:hover, .readchip:focus-within { opacity: 1; }
+  .readchip button { display: flex; align-items: center; gap: 7px; height: 24px; padding: 0 6px 0 10px; border: 0; border-radius: 4px; background: var(--hover); color: var(--text); font-size: 12px; }
+  .readchip kbd { font: 500 11px var(--font); color: var(--text-3); }
+  /* Arbeitsbereich: Leisten liegen bündig an, getrennt nur durch Haarlinien */
+  .work { display: flex; min-height: 0; min-width: 0; }
+  .center { flex: 1; position: relative; min-width: 0; min-height: 0; background: var(--canvas); overflow: hidden; }
   .viewer-area { position: absolute; inset: 0; }
   .viewer-area.hidden { visibility: hidden; pointer-events: none; }
-  .presenting .center { background: #000; border-radius: 0; }
-  .presenting .work { padding: 0; gap: 0; }
-  .drop-veil { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; background: color-mix(in srgb, var(--win) 60%, transparent); backdrop-filter: blur(6px) saturate(1.2); animation: fade-in 0.14s; pointer-events: none; }
-  .drop-card { border: 1.5px dashed var(--accent); border-radius: 18px; padding: 36px 56px; background: var(--surface); font: 620 19px var(--font-brand); letter-spacing: -0.015em; display: flex; flex-direction: column; align-items: center; gap: 6px; box-shadow: var(--shadow-pop); animation: pop-in 0.18s var(--ease); }
-  .insert-line { position: fixed; z-index: 80; pointer-events: none; height: 3px; margin-top: -1.5px; border-radius: 2px; background: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent); }
-  .insert-line.v { width: 3px; height: auto; margin: 0 0 0 -1.5px; }
-  .insert-line span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; padding: 3px 9px; border-radius: 999px; background: var(--accent); color: #fff; font: 600 11.5px var(--font); box-shadow: var(--shadow-pop); }
+  .presenting .center { background: #000; }
+  .drop-veil { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; background: color-mix(in srgb, var(--win) 72%, transparent); animation: fade-in 0.12s; pointer-events: none; box-shadow: inset 0 0 0 3px var(--accent); }
+  .drop-card { border-radius: 8px; padding: 24px 40px; background: var(--surface); font: 600 16px var(--font); display: flex; flex-direction: column; align-items: center; gap: 4px; box-shadow: var(--shadow-pop); }
   .drop-card span { font: 400 12.5px var(--font); color: var(--text-2); }
+  .insert-line { position: fixed; z-index: 80; pointer-events: none; height: 2px; margin-top: -1px; background: var(--accent); }
+  .insert-line.v { width: 2px; height: auto; margin: 0 0 0 -1px; }
+  .insert-line span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; padding: 3px 9px; border-radius: 4px; background: var(--accent); color: var(--on-accent); font: 600 11.5px var(--font); }
 </style>

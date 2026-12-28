@@ -162,8 +162,8 @@
 </div>
 
 <style>
-  .ttb { position: absolute; bottom: calc(100% + 8px); left: -2px; width: max-content; display: flex; align-items: center; gap: 1px; padding: 3px; background: var(--surface); border-radius: 8px; box-shadow: var(--shadow-pop); z-index: 4; white-space: nowrap; pointer-events: auto; cursor: default; }
-  .ttb button { border: 0; background: none; height: 24px; min-width: 24px; padding: 0 5px; border-radius: 5px; font-size: 11.5px; color: var(--text); display: grid; place-items: center; }
+  .ttb { position: absolute; bottom: calc(100% + 8px); left: -2px; width: max-content; display: flex; align-items: center; gap: 1px; padding: 3px; background: var(--surface); border-radius: 5px; box-shadow: var(--shadow-pop); z-index: 4; white-space: nowrap; pointer-events: auto; cursor: default; }
+  .ttb button { border: 0; background: none; height: 24px; min-width: 24px; padding: 0 5px; border-radius: 4px; font-size: 11.5px; color: var(--text); display: grid; place-items: center; }
   .ttb button:hover { background: var(--hover); }
   .ttb button.on { background: var(--accent-soft); color: var(--accent-text); }
   .ttb .del:hover { color: var(--danger, #d33); }
@@ -173,7 +173,7 @@
   .ttb .font { display: flex; align-items: center; gap: 4px; }
   .ttb select.mini { height: 24px; font-size: 11.5px; max-width: 170px; }
   .ttb select.lh { max-width: 76px; }
-  .ttb input.size { width: 46px; height: 22px; font-size: 11.5px; text-align: center; border: 1px solid var(--line); border-radius: 5px; background: var(--field, var(--surface)); color: var(--text); }
+  .ttb input.size { width: 46px; height: 22px; font-size: 11.5px; text-align: center; border: 1px solid var(--line); border-radius: 4px; background: var(--field, var(--surface)); color: var(--text); }
   .ttb input[type=color] { width: 22px; height: 22px; padding: 0; border: 0; background: none; }
   .fstate { font-size: 10.5px; padding: 2px 6px; border-radius: 999px; white-space: nowrap; }
   .fstate[data-state='original'], .fstate[data-state='installed'] { background: color-mix(in srgb, #2fa84f 16%, transparent); color: #1f7a39; }

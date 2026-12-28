@@ -521,8 +521,8 @@
   .item.textedit .tx { white-space: nowrap; }
   .item.textedit .tx.multi { white-space: pre-wrap; overflow-wrap: anywhere; width: 100%; }
   .item.text .tx:empty::before { content: 'Text eingeben'; color: rgba(0, 0, 0, 0.35); }
-  .tools { position: absolute; bottom: calc(100% + 8px); left: -2px; display: flex; align-items: center; gap: 1px; padding: 2px; background: var(--surface); border-radius: 7px; box-shadow: var(--shadow-pop); z-index: 3; white-space: nowrap; }
-  .tools button { border: 0; background: none; height: 22px; min-width: 24px; padding: 0 5px; border-radius: 5px; font-size: 11.5px; color: var(--text); display: grid; place-items: center; }
+  .tools { position: absolute; bottom: calc(100% + 8px); left: -2px; display: flex; align-items: center; gap: 1px; padding: 2px; background: var(--surface); border-radius: 5px; box-shadow: var(--shadow-pop); z-index: 3; white-space: nowrap; }
+  .tools button { border: 0; background: none; height: 22px; min-width: 24px; padding: 0 5px; border-radius: 4px; font-size: 11.5px; color: var(--text); display: grid; place-items: center; }
   .tools button:hover { background: var(--hover); }
   .tools button.on { background: var(--accent-soft); color: var(--accent-text); }
   .tools .del:hover { color: var(--danger); }
@@ -545,7 +545,7 @@
   .note { position: absolute; transform: translate(-30%, -30%); color: #B8860B; cursor: move; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3)); }
   .note :global(svg) { fill: #FFE16B; }
   .note.sel :global(svg) { stroke: var(--accent); }
-  .note .pop { position: absolute; left: 100%; top: 0; margin-left: 6px; width: 220px; background: #FFF7C2; border-radius: 6px; box-shadow: var(--shadow-pop); padding: 6px; cursor: default; color: #222; }
+  .note .pop { position: absolute; left: 100%; top: 0; margin-left: 6px; width: 220px; background: #FFF7C2; border-radius: 5px; box-shadow: var(--shadow-pop); padding: 6px; cursor: default; color: #222; }
   .note .pop textarea { background: transparent; border: 0; box-shadow: none; min-height: 70px; color: #222; font-size: 12.5px; }
   .note .pop .by { font-size: 10.5px; color: #8a7a2a; padding: 2px 4px 0; }
   .draft { position: absolute; border: 1.5px solid var(--c); background: color-mix(in srgb, var(--c) 10%, transparent); }

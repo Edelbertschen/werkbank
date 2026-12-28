@@ -53,12 +53,12 @@
 <style>
   .bar { display: flex; gap: 6px; padding: 0 12px 8px; flex-wrap: wrap; }
   .list { flex: 1; padding: 0 8px 12px; }
-  .row { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 7px; color: var(--text-2); }
+  .row { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 5px; color: var(--text-2); }
   .row:hover { background: var(--hover); }
   .info { flex: 1; min-width: 0; }
   .n { color: var(--text); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .s { font-size: 11px; color: var(--text-3); }
-  .ib { border: 0; background: none; width: 24px; height: 24px; border-radius: 5px; display: grid; place-items: center; color: var(--text-2); }
+  .ib { border: 0; background: none; width: 24px; height: 24px; border-radius: 4px; display: grid; place-items: center; color: var(--text-2); }
   .ib:hover { background: var(--pressed); color: var(--text); }
   .ib.del:hover { color: var(--danger); }
 </style>

@@ -56,7 +56,7 @@
   dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 12px; font-size: 12px; }
   dt { color: var(--text-3); white-space: nowrap; }
   dd { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; user-select: text; }
-  h3 { margin: 8px 0 0; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
+  h3 { margin: 8px 0 0; font-size: 12px; font-weight: 600; color: var(--text); }
   ul { margin: 0; padding: 0; list-style: none; font-size: 12px; display: flex; flex-direction: column; gap: 4px; }
   li { display: flex; justify-content: space-between; gap: 8px; }
 </style>

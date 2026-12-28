@@ -13,7 +13,7 @@ pub fn from_prefs(json: Option<&str>) -> &'static str {
 
 /// Hintergrund des Fensterchroms (wie --win in app.css)
 pub fn background(dark: bool) -> (u8, u8, u8) {
-    if dark { (0x11, 0x14, 0x15) } else { (0xE9, 0xEC, 0xEB) }
+    if dark { (0x1F, 0x20, 0x22) } else { (0xEF, 0xEF, 0xF0) }
 }
 
 #[cfg(test)]
@@ -36,7 +36,7 @@ mod tests {
 
     #[test]
     fn hintergrund_passt_zum_fensterchrom() {
-        assert_eq!(background(true), (17, 20, 21));
-        assert_eq!(background(false), (233, 236, 235));
+        assert_eq!(background(true), (31, 32, 34));
+        assert_eq!(background(false), (239, 239, 240));
     }
 }

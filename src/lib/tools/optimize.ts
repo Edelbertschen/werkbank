@@ -4,7 +4,7 @@ import type { Tool, ToolCtx } from './types';
 import { PAGES, pagesOf } from './common';
 import { py, pyRun, gs, qpdf, ocrWorkerFor } from '../engines';
 import { rasterize, FILTERS, adjustFilter } from '../ops';
-import { renderPage } from '../pdf';
+import { renderPage, closePdf } from '../pdf';
 import { fmtSize, fmtNum } from '../util';
 import { app, savePrefs } from '../app.svelte';
 
@@ -44,7 +44,7 @@ export async function runOcr(bytes: Uint8Array, ctx: ToolCtx, opts: { pages: num
     pages.push({ page: i, words });
     c.width = 0;
   }
-  pdf.destroy();
+  void closePdf(pdf);
   if (!pages.length) return { bytes: src, count: 0, skipped, words: 0 };
   ctx.progress(-1, L("Unsichtbare Textebene wird eingefügt …"));
   const font = new Uint8Array(await (await fetch('/engines/pdfjs/standard_fonts/LiberationSans-Regular.ttf')).arrayBuffer());

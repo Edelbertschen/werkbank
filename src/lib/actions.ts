@@ -1,7 +1,7 @@
 // Abläufe: Öffnen, Speichern, Schließen, Werkzeuge ausführen
 import { app, active, toast, addRecent, savePrefs } from './app.svelte';
 import { Doc } from './doc.svelte';
-import { PasswordNeeded, openPdf, isPdfDamage } from './pdf';
+import { PasswordNeeded, openPdf, closePdf, isPdfDamage } from './pdf';
 import { askPassword, confirm, dialog } from './dialogs.svelte';
 import { anyToPdf, kindOf, hasPdfHeader } from './convert';
 import { qpdf } from './engines';
@@ -146,7 +146,7 @@ export async function repairPdf(bytes: Uint8Array): Promise<Uint8Array | null> {
   } catch { /* nächster Versuch */ }
   let best: { bytes: Uint8Array; pages: number } | null = null;
   for (const c of cands) {
-    try { const p = await openPdf(c); await p.getPage(1); if (!best || p.numPages > best.pages) best = { bytes: c, pages: p.numPages }; p.destroy(); } catch { /* unbrauchbar */ }
+    try { const p = await openPdf(c); await p.getPage(1); if (!best || p.numPages > best.pages) best = { bytes: c, pages: p.numPages }; void closePdf(p); } catch { /* unbrauchbar */ }
   }
   return best?.bytes ?? null;
 }
@@ -446,7 +446,7 @@ export async function offerRecovery() {
     const bytes = await P.blobLoad('rec-' + x.id + '.pdf');
     if (r?.button === 'restore' && bytes) {
       try {
-        await openPdf(bytes).then(p => p.destroy());
+        await openPdf(bytes).then(p => closePdf(p));
         const d = new Doc(x.name, bytes, null, 'wiederhergestellt');
         d.history[0].label = L("Wiederhergestellt");
         if (x.path) d.sourcePath = x.path;

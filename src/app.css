@@ -1,11 +1,9 @@
 /* Werkbank – Gestaltung
-   Ein Präzisionswerkzeug auf der Werkbank: Graphit-Neutraltöne mit leichtem Grünstich, Petrol als einziger Akzent
-   (wie angelaufener Werkzeugstahl), Instrument Sans als Schrift – mit Breitenachse für dichte Bereiche.
-   Ein markantes Element: der gleitende Petrol-Strich unter dem aktiven Reiter der Bandleiste. Alles andere bleibt still. */
-@import '@fontsource-variable/instrument-sans/standard.css';
+   Das Dokument steht im Mittelpunkt, die Oberfläche tritt zurück: angedockte Flächen mit Haarlinien statt schwebender Karten,
+   reine Neutraltöne, die Schrift des Betriebssystems. Zwei Erkennungszeichen: die Graphit-Leiste mit den Dokument-Reitern
+   und Petrol – nur für die eine Hauptaktion, den aktiven Reiter, Auswahl und Fokus. */
+/* Ersatzschrift, wo das System keine eigene Oberflächenschrift mitbringt (Linux) */
 @import '@fontsource-variable/inter/wght.css';
-/* Auszeichnungsschrift für große Überschriften (Startbildschirm) */
-@import '@fontsource-variable/bricolage-grotesque/opsz.css';
 /* Handschriften für getippte Unterschriften (nur lateinische Zeichen) */
 @import '@fontsource/dancing-script/latin-600.css';
 @import '@fontsource/caveat/latin-600.css';
@@ -14,44 +12,48 @@
 @import '@fontsource/homemade-apple/latin-400.css';
 
 :root {
-  --font: "Instrument Sans Variable", "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", system-ui, sans-serif;
-  --font-display: "Instrument Sans Variable", "Inter Variable", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --font-brand: "Bricolage Grotesque Variable", "Instrument Sans Variable", system-ui, sans-serif;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", "Inter Variable", system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 
-  /* Graphit, leicht grünstichig – von außen (Chrom) nach innen (Fläche) heller */
-  --win: #E9ECEB;          /* Fensterchrom, Titelleiste */
-  --bar: #F5F7F6;          /* Bandleiste */
-  --panel: #F3F5F4;        /* Seitenleisten */
-  --surface: #FFFFFF;      /* Karten, Eingabefelder, Popover */
-  --raised: #FBFCFB;       /* leicht erhabene Flächen in Leisten */
-  --canvas: #DCE0DF;       /* Arbeitsfläche hinter den Seiten */
-  --line: rgba(17, 33, 36, 0.09);
-  --line-strong: rgba(17, 33, 36, 0.16);
-  --text: #141A1C;
-  --text-2: #4F595C;
-  --text-3: #849093;
+  /* Graphit-Leiste mit den Dokument-Reitern – in beiden Farbschemata dunkel */
+  --chrome: #26282A;
+  --chrome-text: #F1F2F3;
+  --chrome-text-2: #B3B6BA;
+  --chrome-hover: rgba(255, 255, 255, 0.10);
+  --chrome-line: rgba(255, 255, 255, 0.16);
+  /* Neutrale Flächen */
+  --win: #EFEFF0;          /* Werkzeugspalte, Statusleiste */
+  --bar: #FCFCFC;          /* Bandleiste, Startseite */
+  --panel: #F6F6F7;        /* Seitenleisten */
+  --surface: #FFFFFF;      /* Eingabefelder, Dialoge, Popover */
+  --raised: #FFFFFF;       /* schwebende Leisten */
+  --canvas: #D6D7D9;       /* Arbeitsfläche hinter den Seiten */
+  --line: rgba(0, 0, 0, 0.11);
+  --line-strong: rgba(0, 0, 0, 0.21);
+  --text: #1A1B1D;
+  --text-2: #4E5155;
+  --text-3: #6B6F75;
   /* Petrol */
-  --accent: #0B6E7B;
-  --accent-text: #08606B;
-  --accent-soft: rgba(11, 110, 123, 0.12);
-  --accent-softer: rgba(11, 110, 123, 0.06);
+  --accent: #0A6574;
+  --accent-text: #085864;
+  --accent-soft: rgba(10, 101, 116, 0.13);
+  --accent-softer: rgba(10, 101, 116, 0.06);
   --on-accent: #FFFFFF;
-  --hover: rgba(17, 33, 36, 0.05);
-  --pressed: rgba(17, 33, 36, 0.09);
-  --selected: rgba(17, 33, 36, 0.07);
-  --danger: #C8323A;
-  --ok: #1E8A4C;
-  --warn: #B86E00;
+  --hover: rgba(0, 0, 0, 0.055);
+  --pressed: rgba(0, 0, 0, 0.11);
+  --selected: rgba(0, 0, 0, 0.08);
+  --danger: #BE2F37;
+  --ok: #1B7F46;
+  --warn: #A66300;
   --brand: #E9822E;
-  --focus: 0 0 0 3px rgba(11, 110, 123, 0.28);
-  --shadow-1: 0 1px 1.5px rgba(14, 28, 30, 0.06), 0 0 0 0.5px rgba(14, 28, 30, 0.09);
-  --shadow-2: 0 2px 6px rgba(14, 28, 30, 0.07), 0 0 0 0.5px rgba(14, 28, 30, 0.10);
-  --shadow-pop: 0 18px 44px -8px rgba(14, 28, 30, 0.24), 0 3px 8px rgba(14, 28, 30, 0.07), 0 0 0 0.5px rgba(14, 28, 30, 0.13);
-  --shadow-page: 0 0 0 0.5px rgba(14, 28, 30, 0.10), 0 1px 2px rgba(14, 28, 30, 0.08), 0 10px 28px -6px rgba(14, 28, 30, 0.16);
-  --r-sm: 6px;
-  --r: 8px;
-  --r-lg: 12px;
+  --focus: 0 0 0 2px var(--surface), 0 0 0 4px rgba(10, 101, 116, 0.7);
+  --shadow-1: 0 0 0 0.5px rgba(0, 0, 0, 0.17);
+  --shadow-2: 0 2px 6px rgba(0, 0, 0, 0.10), 0 0 0 0.5px rgba(0, 0, 0, 0.17);
+  --shadow-pop: 0 14px 36px rgba(0, 0, 0, 0.20), 0 2px 6px rgba(0, 0, 0, 0.08), 0 0 0 0.5px rgba(0, 0, 0, 0.20);
+  --shadow-page: 0 0 0 0.5px rgba(0, 0, 0, 0.18), 0 1px 4px rgba(0, 0, 0, 0.14);
+  --r-sm: 5px;
+  --r: 6px;
+  --r-lg: 8px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   color-scheme: light;
 }
@@ -61,39 +63,37 @@
 /* Dunkle Werte – zweimal, damit System und manuelle Wahl gleich aussehen */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --win: #111415; --bar: #181C1D; --panel: #161A1B; --surface: #212627; --raised: #1D2122; --canvas: #0B0D0E;
-    --line: rgba(220, 240, 238, 0.08); --line-strong: rgba(220, 240, 238, 0.14);
-    --text: #E8EDEC; --text-2: #A1ABAD; --text-3: #6F7A7C;
-    --accent: #3FB3C2; --accent-text: #6CCAD6; --accent-soft: rgba(63, 179, 194, 0.18); --accent-softer: rgba(63, 179, 194, 0.09); --on-accent: #06272C;
-    --hover: rgba(220, 240, 238, 0.06); --pressed: rgba(220, 240, 238, 0.10); --selected: rgba(220, 240, 238, 0.08);
-    --danger: #F06A6F; --ok: #4CC27D; --warn: #E7A33C;
-    --focus: 0 0 0 3px rgba(63, 179, 194, 0.32);
-    --shadow-1: 0 0 0 0.5px rgba(220, 240, 238, 0.10);
-    --shadow-2: 0 2px 8px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(220, 240, 238, 0.10);
-    --shadow-pop: 0 20px 48px -8px rgba(0, 0, 0, 0.6), 0 0 0 0.5px rgba(220, 240, 238, 0.12);
-    --shadow-page: 0 0 0 0.5px rgba(0, 0, 0, 0.5), 0 12px 32px -6px rgba(0, 0, 0, 0.55);
+    --chrome: #161718; --win: #1F2022; --bar: #27292B; --panel: #232527; --surface: #303235; --raised: #2C2E31; --canvas: #141516;
+    --line: rgba(255, 255, 255, 0.09); --line-strong: rgba(255, 255, 255, 0.17);
+    --text: #ECEDEE; --text-2: #B4B7BB; --text-3: #92969B;
+    --accent: #45B0BF; --accent-text: #72C8D4; --accent-soft: rgba(69, 176, 191, 0.18); --accent-softer: rgba(69, 176, 191, 0.09); --on-accent: #06252A;
+    --hover: rgba(255, 255, 255, 0.07); --pressed: rgba(255, 255, 255, 0.12); --selected: rgba(255, 255, 255, 0.10);
+    --danger: #F2777B; --ok: #55C285; --warn: #E7A844;
+    --focus: 0 0 0 2px var(--bar), 0 0 0 4px rgba(69, 176, 191, 0.75);
+    --shadow-1: 0 0 0 0.5px rgba(255, 255, 255, 0.13);
+    --shadow-2: 0 2px 8px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(255, 255, 255, 0.13);
+    --shadow-pop: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(255, 255, 255, 0.17);
+    --shadow-page: 0 0 0 0.5px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.45);
   }
 }
 :root[data-theme="dark"] {
-  --win: #111415; --bar: #181C1D; --panel: #161A1B; --surface: #212627; --raised: #1D2122; --canvas: #0B0D0E;
-  --line: rgba(220, 240, 238, 0.08); --line-strong: rgba(220, 240, 238, 0.14);
-  --text: #E8EDEC; --text-2: #A1ABAD; --text-3: #6F7A7C;
-  --accent: #3FB3C2; --accent-text: #6CCAD6; --accent-soft: rgba(63, 179, 194, 0.18); --accent-softer: rgba(63, 179, 194, 0.09); --on-accent: #06272C;
-  --hover: rgba(220, 240, 238, 0.06); --pressed: rgba(220, 240, 238, 0.10); --selected: rgba(220, 240, 238, 0.08);
-  --danger: #F06A6F; --ok: #4CC27D; --warn: #E7A33C;
-  --focus: 0 0 0 3px rgba(63, 179, 194, 0.32);
-  --shadow-1: 0 0 0 0.5px rgba(220, 240, 238, 0.10);
-  --shadow-2: 0 2px 8px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(220, 240, 238, 0.10);
-  --shadow-pop: 0 20px 48px -8px rgba(0, 0, 0, 0.6), 0 0 0 0.5px rgba(220, 240, 238, 0.12);
-  --shadow-page: 0 0 0 0.5px rgba(0, 0, 0, 0.5), 0 12px 32px -6px rgba(0, 0, 0, 0.55);
+    --chrome: #161718; --win: #1F2022; --bar: #27292B; --panel: #232527; --surface: #303235; --raised: #2C2E31; --canvas: #141516;
+    --line: rgba(255, 255, 255, 0.09); --line-strong: rgba(255, 255, 255, 0.17);
+    --text: #ECEDEE; --text-2: #B4B7BB; --text-3: #92969B;
+    --accent: #45B0BF; --accent-text: #72C8D4; --accent-soft: rgba(69, 176, 191, 0.18); --accent-softer: rgba(69, 176, 191, 0.09); --on-accent: #06252A;
+    --hover: rgba(255, 255, 255, 0.07); --pressed: rgba(255, 255, 255, 0.12); --selected: rgba(255, 255, 255, 0.10);
+    --danger: #F2777B; --ok: #55C285; --warn: #E7A844;
+    --focus: 0 0 0 2px var(--bar), 0 0 0 4px rgba(69, 176, 191, 0.75);
+    --shadow-1: 0 0 0 0.5px rgba(255, 255, 255, 0.13);
+    --shadow-2: 0 2px 8px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(255, 255, 255, 0.13);
+    --shadow-pop: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(255, 255, 255, 0.17);
+    --shadow-page: 0 0 0 0.5px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.45);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body {
   font: 13px/1.42 var(--font);
-  font-feature-settings: "ss01" 0, "cv11" 1;
-  letter-spacing: 0.002em;
   color: var(--text);
   background: var(--win);
   overflow: hidden;
@@ -121,14 +121,13 @@ input, textarea, [contenteditable] { user-select: text; -webkit-user-select: tex
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   height: 30px; padding: 0 13px; border-radius: var(--r-sm);
   border: 0.5px solid var(--line-strong); background: var(--surface); color: var(--text);
-  box-shadow: 0 1px 1px rgba(14, 28, 30, 0.04); white-space: nowrap; font-weight: 550;
-  transition: background-color 0.12s, box-shadow 0.12s, transform 0.06s;
+  white-space: nowrap; font-weight: 500;
+  transition: background-color 0.1s;
 }
-.btn:active:not(:disabled) { transform: translateY(0.5px); }
 .btn:hover:not(:disabled) { background: color-mix(in srgb, var(--surface) 92%, var(--text)); }
 .btn:active:not(:disabled) { background: color-mix(in srgb, var(--surface) 86%, var(--text)); }
 .btn:disabled { opacity: 0.45; }
-.btn.primary { background: var(--accent); border-color: transparent; color: var(--on-accent); box-shadow: 0 1px 2px rgba(11, 110, 123, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+.btn.primary { background: var(--accent); border-color: transparent; color: var(--on-accent); font-weight: 600; }
 .btn.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 90%, #000); }
 .btn.danger { color: var(--danger); }
 .btn.danger.primary { background: var(--danger); color: #fff; }
@@ -136,21 +135,21 @@ input, textarea, [contenteditable] { user-select: text; -webkit-user-select: tex
 .btn.ghost:hover:not(:disabled) { background: var(--hover); }
 .btn.sm { height: 26px; padding: 0 10px; font-size: 12px; }
 .btn.icon { width: 30px; padding: 0; }
-.btn.sm.icon { width: 24px; }
+.btn.sm.icon { width: 26px; }
 
 .input, .select, .textarea {
   height: 30px; padding: 0 10px; border-radius: var(--r-sm);
   border: 0.5px solid var(--line-strong); background: var(--surface); color: var(--text);
-  box-shadow: inset 0 0.5px 1px rgba(0, 0, 0, 0.04); width: 100%; min-width: 0;
+  width: 100%; min-width: 0;
 }
 .textarea { height: auto; min-height: 64px; padding: 6px 9px; resize: vertical; line-height: 1.4; }
-.input:focus, .select:focus, .textarea:focus { box-shadow: var(--focus); border-color: var(--accent); }
+.input:focus, .select:focus, .textarea:focus { box-shadow: 0 0 0 1.5px var(--accent); border-color: var(--accent); }
 .input::placeholder, .textarea::placeholder { color: var(--text-3); }
 input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: var(--accent); }
 .select { appearance: none; padding-right: 24px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M2.5 3.8 5 6.3l2.5-2.5' fill='none' stroke='%23888' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 8px center; }
 
 .seg { display: inline-flex; padding: 2px; gap: 2px; border-radius: var(--r); background: var(--selected); }
-.seg button { border: 0; background: transparent; height: 24px; padding: 0 11px; border-radius: 6px; font-size: 12px; font-weight: 550; color: var(--text-2); white-space: nowrap; transition: background-color 0.12s, color 0.12s; }
+.seg button { border: 0; background: transparent; height: 24px; padding: 0 11px; border-radius: 4px; font-size: 12px; font-weight: 500; color: var(--text-2); white-space: nowrap; transition: background-color 0.12s, color 0.12s; }
 .seg button[aria-pressed="true"], .seg button[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow-1); }
 .seg.wrap { flex-wrap: wrap; }
 

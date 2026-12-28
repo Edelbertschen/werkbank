@@ -44,7 +44,9 @@ Die App liefert ihre Oberfläche über einen kleinen lokalen Server (nur `127.0.
 
 ## Entwickeln
 
-Voraussetzungen: Node.js 20+, Rust (stable) und die [Tauri-Voraussetzungen](https://tauri.app/start/prerequisites/) für das jeweilige System.
+Systemvoraussetzung für macOS: Version 26 oder neuer.
+
+Voraussetzungen zum Bauen: Node.js 22.13+, Rust (stable) und die [Tauri-Voraussetzungen](https://tauri.app/start/prerequisites/) für das jeweilige System.
 
 ```bash
 npm install
