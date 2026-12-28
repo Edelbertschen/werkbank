@@ -172,7 +172,7 @@
   .ttb .sep { width: 1px; height: 16px; background: var(--line); margin: 0 3px; }
   .ttb .font { display: flex; align-items: center; gap: 4px; }
   .ttb select.mini { height: 24px; font-size: 11.5px; max-width: 170px; }
-  .ttb select.lh { max-width: 76px; }
+  .ttb select.lh { width: auto; flex: none; }
   .ttb input.size { width: 46px; height: 22px; font-size: 11.5px; text-align: center; border: 1px solid var(--line); border-radius: 4px; background: var(--field, var(--surface)); color: var(--text); }
   .ttb input[type=color] { width: 22px; height: 22px; padding: 0; border: 0; background: none; }
   .fstate { font-size: 10.5px; padding: 2px 6px; border-radius: 999px; white-space: nowrap; }
