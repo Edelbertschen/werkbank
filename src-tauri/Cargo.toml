@@ -1,6 +1,6 @@
 [package]
 name = "werkbank"
-version = "1.1.0"
+version = "1.1.1"
 description = "Werkbank – PDF-Werkzeugkasten"
 authors = ["Malte Viergutz"]
 license = "AGPL-3.0-only"
@@ -31,3 +31,8 @@ lto = true
 opt-level = "s"
 panic = "abort"
 strip = true
+
+# strip auch auf Makro-Bibliotheken angewandt macht sie mit aktuellem Xcode unlesbar
+# ("can't find crate for ..."), deshalb nur das fertige Programm kürzen.
+[profile.release.build-override]
+strip = false
